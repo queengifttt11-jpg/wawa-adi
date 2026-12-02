@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title> A little surprise for you ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+
+
+    <style>
+
+        /* ==========================================
+           RESET
+        ========================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            background: #ffffff;
+            color: #111111;
+        }
+
+
+        #app {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+
+        /* ==========================================
+           PAGE SYSTEM
+        ========================================== */
+
+        .page {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow-x: hidden;
+            overflow-y: auto;
+
+            opacity: 0;
+            visibility: hidden;
+
+            transform: translateX(25px);
+
+            transition:
+                opacity .6s ease,
+                transform .6s ease,
+                visibility .6s;
+
+            scrollbar-width: none;
+        }
+
+
+        .page::-webkit-scrollbar {
+            display: none;
+        }
+
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+
+        /* ==========================================
+           PAGE 1 — ENVELOPE
+        ========================================== */
+
+        #page1 {
+
+            min-height: 100%;
+
+            background: #ffffff;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 25px 20px 45px;
+        }
+
+
+        .intro-title {
+
+            color: #111111;
+
+            font-size: clamp(29px, 8vw, 38px);
+
+            line-height: 1;
+
+            margin-bottom: clamp(22px, 6vw, 32px);
+        }
+
+
+        /* ==========================================
+           ENVELOPE
+        ========================================== */
+
+        .envelope-container {
+
+            position: relative;
+
+            width: clamp(210px, 62vw, 260px);
+            height: clamp(140px, 42vw, 170px);
+
+            cursor: pointer;
+
+            margin-bottom: clamp(24px, 7vw, 40px);
+
+            animation:
+                envelopeFloat 2.2s ease-in-out infinite;
+        }
+
+
+        @keyframes envelopeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+
+        .envelope {
+
+            position: absolute;
+
+            left: 0;
+            bottom: 0;
+
+            width: 100%;
+            height: 90%;
+
+            background: #111111;
+
+            border-radius: 9px;
+
+            overflow: hidden;
+        }
+
+
+        .envelope::before,
+        .envelope::after {
+
+            content: "";
+
+            position: absolute;
+
+            bottom: 0;
+
+            width: 0;
+            height: 0;
+
+            border-top:
+                calc(clamp(140px, 42vw, 170px) * .45)
+                solid transparent;
+
+            z-index: 3;
+        }
+
+
+        .envelope::before {
+
+            left: 0;
+
+            border-right:
+                calc(clamp(210px, 62vw, 260px) / 2)
+                solid #222222;
+        }
+
+
+        .envelope::after {
+
+            right: 0;
+
+            border-left:
+                calc(clamp(210px, 62vw, 260px) / 2)
+                solid #222222;
+        }
+
+
+        .envelope-flap {
+
+            position: absolute;
+
+            left: 0;
+            top: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                calc(clamp(210px, 62vw, 260px) / 2)
+                solid transparent;
+
+            border-right:
+                calc(clamp(210px, 62vw, 260px) / 2)
+                solid transparent;
+
+            border-top:
+                calc(clamp(140px, 42vw, 170px) * .46)
+                solid #333333;
+
+            z-index: 6;
+
+            transform-origin: top center;
+
+            transition:
+                transform .8s ease;
+        }
+
+
+        .envelope-heart {
+
+            position: absolute;
+
+            left: 50%;
+            top: 50%;
+
+            transform:
+                translate(-50%, -5%);
+
+            z-index: 10;
+
+            color: #ffffff;
+
+            font-family: Arial, sans-serif;
+
+            font-size: clamp(36px, 11vw, 48px);
+        }
+
+
+        .envelope-container.open
+        .envelope-flap {
+
+            transform: rotateX(180deg);
+        }
+
+
+        .email-hint {
+
+            color: #111111;
+
+            font-size:
+                clamp(25px, 7.5vw, 33px);
+
+            line-height: 1.1;
+        }
+
+
+        /* ==========================================
+           PAGE 2 — SURPRISE MESSAGE
+        ========================================== */
+
+        #page2 {
+
+            width: 100%;
+            height: 100%;
+
+            background: #ffffff;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            padding:
+                clamp(18px, 5vw, 45px);
+        }
+
+
+        .email-card {
+
+            width: min(90vw, 850px);
+
+            min-height:
+                min(58vh, 470px);
+
+            background: #111111;
+
+            border-radius:
+                clamp(16px, 4vw, 25px);
+
+            color: #ffffff;
+
+            padding:
+                clamp(28px, 7vw, 45px)
+                clamp(25px, 7vw, 45px);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: flex-start;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, .15);
+
+            transform: rotate(-1deg);
+        }
+
+
+        .email-label {
+
+            display: block;
+
+            font-size:
+                clamp(18px, 5vw, 24px);
+
+            line-height: 1;
+
+            margin-bottom: 2px;
+        }
+
+
+        .email-value {
+
+            display: block;
+
+            font-size:
+                clamp(18px, 5vw, 24px);
+
+            line-height: 1.1;
+
+            margin-bottom: 6px;
+
+            overflow-wrap: anywhere;
+        }
+
+
+        .email-message-label {
+
+            margin-top:
+                clamp(22px, 6vw, 35px);
+
+            margin-bottom: 10px;
+
+            font-size:
+                clamp(18px, 5vw, 24px);
+        }
+
+
+        .email-message {
+
+            font-size:
+                clamp(18px, 5vw, 24px);
+
+            line-height: 1.3;
+
+            margin-bottom:
+                clamp(40px, 10vw, 75px);
+        }
+
+
+        .attachment {
+
+            display: block;
+
+            margin: auto;
+
+            padding: 10px 22px;
+
+            border: 2px solid #ffffff;
+
+            border-radius: 30px;
+
+            background: transparent;
+
+            color: #ffffff;
+
+            font-family:
+                'Patrick Hand', cursive;
+
+            font-size:
+                clamp(18px, 5vw, 24px);
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+
+        .attachment:hover {
+
+            background: #ffffff;
+
+            color: #111111;
+
+            transform: scale(1.05);
+        }
+
+
+        .attachment:active {
+
+            transform: scale(.92);
+        }
+
+
+        /* ==========================================
+           PAGE 3 — LONG TEXT
+        ========================================== */
+
+        #page3 {
+
+            width: 100%;
+
+            min-height: 100%;
+
+            background: #111111;
+
+            color: #ffffff;
+
+            padding-bottom: 60px;
+        }
+
+
+        /* TOP DECORATION */
+
+        .bunting {
+
+            position: relative;
+
+            width: 100%;
+
+            height:
+                clamp(45px, 12vw, 65px);
+
+            display: flex;
+
+            justify-content: center;
+
+            overflow: hidden;
+        }
+
+
+        .bunting-line {
+
+            position: absolute;
+
+            top: 10px;
+            left: -5%;
+
+            width: 110%;
+            height: 2px;
+
+            background: #ffffff;
+        }
+
+
+        .flag {
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                clamp(12px, 4vw, 18px)
+                solid transparent;
+
+            border-right:
+                clamp(12px, 4vw, 18px)
+                solid transparent;
+
+            border-top:
+                clamp(23px, 7vw, 34px)
+                solid #ffffff;
+        }
+
+
+        .flag:nth-child(2n) {
+
+            border-top-color: #111111;
+        }
+
+
+        .flag:nth-child(3n) {
+
+            border-top-color: #333333;
+        }
+
+
+        .flag:nth-child(4n) {
+
+            border-top-color: #ffffff;
+        }
+
+
+        /* CONTENT */
+
+        .birthday-content {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            margin: auto;
+
+            padding:
+                15px
+                clamp(20px, 6vw, 40px)
+                50px;
+        }
+
+
+        /* ==========================================
+           PHOTO ON LONG TEXT PAGE
+        ========================================== */
+
+        .photo-area {
+
+            position: relative;
+
+            width: 100%;
+
+            min-height:
+                clamp(245px, 68vw, 310px);
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            margin-bottom: 5px;
+        }
+
+
+        .photo-wrapper {
+
+            position: relative;
+
+            width:
+                clamp(195px, 58vw, 230px);
+
+            height:
+                clamp(235px, 68vw, 275px);
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .person-photo {
+
+            position: relative;
+
+            z-index: 4;
+
+            width:
+                clamp(160px, 48vw, 195px);
+
+            height:
+                clamp(195px, 57vw, 225px);
+
+            object-fit: contain;
+
+            background: transparent;
+
+            border: none;
+
+            border-radius: 0;
+
+            box-shadow: none;
+
+            padding: 0;
+
+            animation:
+                photoSway 3s ease-in-out infinite;
+
+            transform-origin: center center;
+
+            filter: grayscale(100%);
+        }
+
+
+        @keyframes photoSway {
+
+            0% {
+                transform:
+                    rotate(-3deg)
+                    translateY(0);
+            }
+
+            25% {
+                transform:
+                    rotate(2deg)
+                    translateY(-3px);
+            }
+
+            50% {
+                transform:
+                    rotate(-1deg)
+                    translateY(0);
+            }
+
+            75% {
+                transform:
+                    rotate(3deg)
+                    translateY(-3px);
+            }
+
+            100% {
+                transform:
+                    rotate(-3deg)
+                    translateY(0);
+            }
+        }
+
+
+        /* ==========================================
+           SIMPLE PHOTO DECORATIONS
+        ========================================== */
+
+        .photo-star {
+
+            position: absolute;
+
+            z-index: 8;
+
+            font-family: Arial, sans-serif;
+
+            font-weight: bold;
+
+            color: #ffffff;
+
+            -webkit-text-stroke:
+                1px #111111;
+        }
+
+
+        .star-blue {
+
+            font-size:
+                clamp(30px, 9vw, 42px);
+
+            left: 0;
+            top: 38px;
+        }
+
+
+        .star-blue-small {
+
+            font-size:
+                clamp(21px, 6vw, 28px);
+
+            left: 18px;
+            top: 95px;
+        }
+
+
+        .star-red {
+
+            font-size:
+                clamp(34px, 10vw, 47px);
+
+            right: 0;
+            top: 20px;
+        }
+
+
+        .star-green {
+
+            font-size:
+                clamp(25px, 7vw, 33px);
+
+            right: 3px;
+            top: 92px;
+        }
+
+
+        .star-yellow {
+
+            font-size:
+                clamp(23px, 7vw, 30px);
+
+            right: 17px;
+            bottom: 45px;
+        }
+
+
+        /* ==========================================
+           BIRTHDAY TEXT
+        ========================================== */
+
+        .birthday-title {
+
+            color: #ffffff;
+
+            font-size:
+                clamp(19px, 5.5vw, 23px);
+
+            line-height: 1.2;
+
+            font-weight: 400;
+
+            margin-bottom: 18px;
+        }
+
+
+        .birthday-message {
+
+            color: #ffffff;
+
+            font-size:
+                clamp(17px, 4.8vw, 20px);
+
+            line-height: 1.38;
+        }
+
+
+        .birthday-message p {
+
+            margin-bottom: 20px;
+        }
+
+
+        .final-message {
+
+            text-align: center;
+
+            color: #ffffff;
+
+            font-size:
+                clamp(20px, 6vw, 24px);
+
+            line-height: 1.2;
+
+            margin:
+                40px 0 28px;
+        }
+
+
+        /* ==========================================
+           PAGE 3 → PAGE 4 BUTTON
+        ========================================== */
+
+        .replay-btn {
+
+            display: block;
+
+            margin: auto;
+
+            padding:
+                9px 27px;
+
+            border:
+                2px solid #ffffff;
+
+            border-radius: 30px;
+
+            background: transparent;
+
+            color: #ffffff;
+
+            font-family:
+                'Patrick Hand', cursive;
+
+            font-size:
+                clamp(18px, 5vw, 21px);
+
+            cursor: pointer;
+
+            transition: .25s;
+        }
+
+
+        .replay-btn:active {
+
+            transform: scale(.9);
+        }
+
+
+        .replay-btn:hover {
+
+            background: #ffffff;
+
+            color: #111111;
+        }
+
+
+        /* ==========================================
+           PAGE 4 — PHOTO
+        ========================================== */
+
+        #page4 {
+
+            width: 100%;
+
+            min-height: 100%;
+
+            background: #ffffff;
+
+            color: #111111;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                30px 20px;
+        }
+
+
+        .photo-page {
+
+            width: 100%;
+
+            max-width: 600px;
+
+            min-height: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+        }
+
+
+        .photo-label {
+
+            font-size:
+                clamp(22px, 6vw, 30px);
+
+            margin-bottom: 25px;
+
+            color: #111111;
+        }
+
+
+        .big-photo-frame {
+
+            width:
+                min(82vw, 400px);
+
+            aspect-ratio: 4 / 5;
+
+            background: #111111;
+
+            padding: 10px;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .18);
+
+            transform: rotate(-2deg);
+        }
+
+
+        .final-photo {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            filter: grayscale(100%);
+        }
+
+
+        .photo-caption {
+
+            margin-top: 25px;
+
+            margin-bottom: 30px;
+
+            font-size:
+                clamp(18px, 5vw, 23px);
+
+            color: #111111;
+
+            line-height: 1.3;
+        }
+
+
+        #page4 .replay-btn {
+
+            border:
+                2px solid #111111;
+
+            color: #111111;
+
+            background: transparent;
+        }
+
+
+        #page4 .replay-btn:hover {
+
+            background: #111111;
+
+            color: #ffffff;
+        }
+
+
+        /* ==========================================
+           MUSIC BUTTON
+        ========================================== */
+
+        .music-button {
+
+            position: fixed;
+
+            right: 14px;
+            bottom: 14px;
+
+            z-index: 100;
+
+            width: 44px;
+            height: 44px;
+
+            border-radius: 50%;
+
+            border:
+                2px solid rgba(255, 255, 255, .8);
+
+            background: #111111;
+
+            color: #ffffff;
+
+            font-size: 19px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+        }
+
+
+        /* ==========================================
+           FLOATING HEARTS
+        ========================================== */
+
+        .heart {
+
+            position: fixed;
+
+            bottom: -30px;
+
+            z-index: 2;
+
+            color:
+                rgba(0, 0, 0, .35);
+
+            pointer-events: none;
+
+            animation:
+                heartFloat linear forwards;
+        }
+
+
+        @keyframes heartFloat {
+
+            0% {
+
+                opacity: 0;
+
+                transform:
+                    translateY(0);
+            }
+
+
+            15% {
+
+                opacity: .6;
+            }
+
+
+            100% {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-110vh)
+                    rotate(30deg);
+            }
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (min-width: 700px) {
+
+            .email-card {
+
+                width:
+                    min(80vw, 850px);
+            }
+
+
+            .birthday-message {
+
+                max-width: 750px;
+
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+        }
+
+
+        @media (max-height: 650px) {
+
+            #page1 {
+
+                padding-top: 15px;
+                padding-bottom: 25px;
+            }
+
+
+            .intro-title {
+
+                margin-bottom: 15px;
+            }
+
+
+            .envelope-container {
+
+                transform: scale(.78);
+
+                margin-bottom: 0;
+            }
+
+
+            .email-hint {
+
+                font-size: 24px;
+            }
+
+
+            .photo-area {
+
+                min-height: 225px;
+            }
+
+
+            .photo-wrapper {
+
+                transform: scale(.85);
+            }
+
+
+            .big-photo-frame {
+
+                width:
+                    min(65vw, 300px);
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div id="app">
+
+
+    <!-- ==========================================
+         PAGE 1 — ENVELOPE
+    ========================================== -->
+
+    <section id="page1" class="page active">
+
+        <h1 class="intro-title">
+            Hey, Sayang! ♡
+        </h1>
+
+
+        <div
+            class="envelope-container"
+            id="envelope"
+            onclick="openEnvelope()"
+        >
+
+            <div class="envelope">
+
+                <div class="envelope-flap"></div>
+
+
+                <div class="envelope-heart">
+                    ♥
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="email-hint">
+            You've got a little surprise!
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         PAGE 2 — SURPRISE MESSAGE
+    ========================================== -->
+
+    <section id="page2" class="page">
+
+        <div class="email-card">
+
+
+            <span class="email-label">
+                From:
+            </span>
+
+
+            <span class="email-value">
+                Wawa, your favorite person ♡
+            </span>
+
+
+            <span class="email-label">
+                To:
+            </span>
+
+
+            <span class="email-value">
+                Adi wahyu
+            </span>
+
+
+            <div class="email-message-label">
+                Message:
+            </div>
+
+
+            <div class="email-message">
+                A little surprise just for you! ♡
+            </div>
+
+
+            <button
+                class="attachment"
+                onclick="openBirthday()"
+            >
+                Open your surprise
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         PAGE 3 — LONG TEXT
+    ========================================== -->
+
+    <section id="page3" class="page">
+
+
+        <div class="bunting">
+
+            <div class="bunting-line"></div>
+
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+            <div class="flag"></div>
+
+        </div>
+
+
+
+        <div class="birthday-content">
+
+            <!-- TITLE -->
+
+            <h1 class="birthday-title">
+
+                Happy Birthday, adi wahyu! ♡
+
+            </h1>
+
+
+
+            <!-- LONG TEXT -->
+
+            <div class="birthday-message">
+
+
+                <p>
+
+                  Aku harap di umur kamu yang baru ini, banyak hal baik yang datang ke kamu. Semoga apa pun yang lagi kamu usahain sekarang bisa pelan-pelan tercapai, dan semoga kamu selalu punya alasan buat terus senyum.
+
+<br><br>
+
+Makasih ya, udah selalu berusaha jadi yang terbaik. Makasih juga udah sabar sama aku, bahkan di saat aku kadang masih suka bikin kesel atau bertingkah aneh hehe.
+
+<br><br>
+
+Aku mungkin nggak selalu bisa ada di samping kamu, tapi aku harap kamu tahu kalau aku selalu dukung kamu dari sini. Kalau lagi capek, jangan lupa istirahat. Kalau lagi banyak pikiran, jangan dipendem sendirian.
+
+<br><br>
+
+Semoga di umur yang baru ini kamu bisa jadi versi diri kamu yang lebih baik, tapi tetap jadi kamu yang aku kenal sekarang. Jangan terlalu keras sama diri sendiri, kamu udah sejauh ini dan itu juga patut dihargai.
+
+<br><br>
+
+Aku cuma mau bilang, aku seneng bisa kenal kamu dan punya kamu di hidup aku. Semoga kita masih bisa bikin banyak cerita dan kenangan bareng ke depannya.
+
+<br><br>
+
+Sekali lagi, happy birthday yaa. Semoga hari ini jadi salah satu hari yang bikin kamu bahagia. 🤍
+                    <br><br>
+
+                    Happy birthday once again!♡
+
+                </p>
+
+
+
+                <div class="final-message">
+
+                    With all my love, Wawa ♡
+
+                </div>
+
+
+
+                <!-- GO TO PHOTO -->
+
+                <button
+                    class="replay-btn"
+                    onclick="openPhoto()"
+                >
+                    See the photo ♡
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         PAGE 4 — ONE PHOTO
+    ========================================== -->
+
+    <section id="page4" class="page">
+
+
+        <div class="photo-page">
+
+
+            <div class="photo-label">
+
+                a little memory ♡
+
+            </div>
+
+
+
+            <div class="big-photo-frame">
+
+                <img
+                    src="foto1.jpg"
+                    alt="Our memory"
+                    class="final-photo"
+                >
+
+            </div>
+
+
+
+            <div class="photo-caption">
+
+                One of my favorite memories with you. ♡
+
+            </div>
+
+
+
+            <button
+                class="replay-btn"
+                onclick="replay()"
+            >
+                ↻ Start Again
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==========================================
+         BACKGROUND MUSIC
+    ========================================== -->
+
+    <audio
+        id="music"
+        loop
+        preload="auto"
+    >
+
+        <source
+            src="music.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button
+        class="music-button"
+        id="musicButton"
+        onclick="toggleMusic()"
+        aria-label="Toggle background music"
+    >
+
+        ♪
+
+    </button>
+
+
+</div>
+
+
+
+<script>
+
+
+    /* ==========================================
+       ELEMENTS
+    ========================================== */
+
+    const page1 =
+        document.getElementById("page1");
+
+    const page2 =
+        document.getElementById("page2");
+
+    const page3 =
+        document.getElementById("page3");
+
+    const page4 =
+        document.getElementById("page4");
+
+
+    const envelope =
+        document.getElementById("envelope");
+
+    const music =
+        document.getElementById("music");
+
+    const musicButton =
+        document.getElementById("musicButton");
+
+
+    let musicPlaying = false;
+
+
+
+    /* ==========================================
+       BACKGROUND MUSIC
+    ========================================== */
+
+    function startMusic() {
+
+        music.volume = 0.55;
+
+
+        music.play()
+
+            .then(() => {
+
+                musicPlaying = true;
+
+                musicButton.innerHTML = "♫";
+
+            })
+
+
+            .catch(() => {
+
+                musicPlaying = false;
+
+            });
+
+    }
+
+
+
+    /* ==========================================
+       TRY AUTOPLAY
+    ========================================== */
+
+    window.addEventListener("load", () => {
+
+        startMusic();
+
+    });
+
+
+
+    /* ==========================================
+       MOBILE AUTOPLAY FALLBACK
+    ========================================== */
+
+    document.addEventListener("click", () => {
+
+        if (!musicPlaying) {
+
+            startMusic();
+
+        }
+
+    });
+
+
+
+    /* ==========================================
+       MUSIC ON / OFF
+    ========================================== */
+
+    function toggleMusic() {
+
+        if (music.paused) {
+
+            startMusic();
+
+        }
+
+        else {
+
+            music.pause();
+
+            musicPlaying = false;
+
+            musicButton.innerHTML = "♪";
+
+        }
+
+    }
+
+
+
+    /* ==========================================
+       PAGE 1 → PAGE 2
+    ========================================== */
+
+    function openEnvelope() {
+
+
+        envelope.classList.add("open");
+
+
+        startMusic();
+
+
+        setTimeout(() => {
+
+            page1.classList.remove("active");
+
+            page2.classList.add("active");
+
+        }, 650);
+
+    }
+
+
+
+    /* ==========================================
+       PAGE 2 → PAGE 3
+    ========================================== */
+
+    function openBirthday() {
+
+
+        page2.classList.remove("active");
+
+        page3.classList.add("active");
+
+
+        page3.scrollTop = 0;
+
+
+        startMusic();
+
+    }
+
+
+
+    /* ==========================================
+       PAGE 3 → PAGE 4
+    ========================================== */
+
+    function openPhoto() {
+
+
+        page3.classList.remove("active");
+
+        page4.classList.add("active");
+
+
+        page4.scrollTop = 0;
+
+
+        startMusic();
+
+    }
+
+
+
+    /* ==========================================
+       RESTART
+    ========================================== */
+
+    function replay() {
+
+
+        page1.classList.remove("active");
+
+        page2.classList.remove("active");
+
+        page3.classList.remove("active");
+
+        page4.classList.remove("active");
+
+
+        page2.scrollTop = 0;
+
+        page3.scrollTop = 0;
+
+        page4.scrollTop = 0;
+
+
+        envelope.classList.remove("open");
+
+
+        setTimeout(() => {
+
+            page1.classList.add("active");
+
+        }, 100);
+
+
+        startMusic();
+
+    }
+
+
+
+    /* ==========================================
+       FLOATING HEART ANIMATION
+    ========================================== */
+
+    function createHeart() {
+
+
+        if (!page3.classList.contains("active")
+            &&
+            !page4.classList.contains("active")) {
+
+            return;
+
+        }
+
+
+        const heart =
+            document.createElement("div");
+
+
+        heart.className = "heart";
+
+
+        heart.innerHTML =
+            Math.random() > 0.5
+                ? "♡"
+                : "♥";
+
+
+        heart.style.left =
+            Math.random() * 100 + "%";
+
+
+        heart.style.fontSize =
+            (12 + Math.random() * 12) + "px";
+
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+
+        document.body.appendChild(heart);
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 10000);
+
+    }
+
+
+    setInterval(createHeart, 1300);
+
+
+
+    /* ==========================================
+       PREVENT DOUBLE-TAP ZOOM
+    ========================================== */
+
+    let lastTouchEnd = 0;
+
+
+    document.addEventListener(
+        "touchend",
+        function (event) {
+
+
+            const now = Date.now();
+
+
+            if (now - lastTouchEnd <= 300) {
+
+                event.preventDefault();
+
+            }
+
+
+            lastTouchEnd = now;
+
+
+        },
+        false
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
